@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!--
+  姓名：柳博文 | 学号：24002120602 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：数据库连接测试页，调用 /api/db-test 验证 MySQL 账号是否可用
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 | 星河书阁</title>
+  <link rel="stylesheet" href="css/lbw_style.css">
+</head>
+<body>
+  <canvas id="lbwBgCanvas" class="lbw-bg-canvas"></canvas>
+  <div class="lbw-bg-glow lbw-bg-glow--cyan"></div>
+  <div class="lbw-bg-glow lbw-bg-glow--violet"></div>
+
+  <div class="lbw-shell">
+    <header class="lbw-header">
+      <div class="lbw-brand">
+        <div class="lbw-avatar" aria-hidden="true">柳</div>
+        <div class="lbw-brand-text">
+          <p class="lbw-brand-name">柳博文</p>
+          <p class="lbw-brand-id">学号 24002120602</p>
+        </div>
+      </div>
+      <a class="lbw-back" href="index.html">← 返回首页</a>
+    </header>
+
+    <section class="lbw-page-hero">
+      <span class="lbw-badge">功能测试</span>
+      <h1 class="lbw-page-title">数据库连接测试</h1>
+      <p class="lbw-page-desc">
+        填写 MySQL 账号与密码，由后端接口 /api/db-test 发起连接，<br>
+        连接成功后返回数据库版本信息。
+      </p>
+    </section>
+
+    <main class="lbw-main">
+      <form class="lbw-panel" id="lbwDbForm" autocomplete="off">
+        <label class="lbw-field" for="lbwDbUsername">
+          <span class="lbw-label">用户名</span>
+          <input class="lbw-input" id="lbwDbUsername" name="username" type="text" value="root" placeholder="请输入数据库用户名" required>
+        </label>
+
+        <label class="lbw-field" for="lbwDbPassword">
+          <span class="lbw-label">密码</span>
+          <input class="lbw-input" id="lbwDbPassword" name="password" type="password" value="xxxx" autocomplete="new-password" placeholder="请输入数据库密码" required>
+        </label>
+
+        <button class="lbw-btn" id="lbwDbSubmit" type="submit">测试连接</button>
+
+        <p class="lbw-result" id="lbwDbResult" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <footer class="lbw-footer">
+      <span>柳博文 · 24002120602</span>
+      <span class="lbw-footer-dot">·</span>
+      <span>星河书阁 · 校园图书借阅平台</span>
+    </footer>
+  </div>
+
+  <script src="js/lbw_canvas.js"></script>
+  <script src="js/lbw_database.js"></script>
+</body>
+</html>

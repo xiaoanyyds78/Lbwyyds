@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!--
+  姓名：柳博文 | 学号：24002120602 |
+  时间：2026-11-27 | 大模型：DeepSeek-V4.1-Flash
+  说明：AI 大模型功能说明页，汇总各 AI 应用的说明、截图、接口与模型
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 大模型功能说明 | 星河书阁</title>
+  <link rel="stylesheet" href="css/lbw_style.css">
+</head>
+<body>
+  <canvas id="lbwBgCanvas" class="lbw-bg-canvas"></canvas>
+  <div class="lbw-bg-glow lbw-bg-glow--cyan"></div>
+  <div class="lbw-bg-glow lbw-bg-glow--violet"></div>
+
+  <div class="lbw-shell">
+    <header class="lbw-header">
+      <div class="lbw-brand">
+        <div class="lbw-avatar" aria-hidden="true">柳</div>
+        <div class="lbw-brand-text">
+          <p class="lbw-brand-name">柳博文</p>
+          <p class="lbw-brand-id">学号 24002120602</p>
+        </div>
+      </div>
+      <a class="lbw-back" href="index.html">← 返回首页</a>
+    </header>
+
+    <section class="lbw-page-hero">
+      <span class="lbw-badge">AI 功能说明</span>
+      <h1 class="lbw-page-title">AI 大模型功能说明</h1>
+      <p class="lbw-page-desc">
+        本项目共实现 5 个 AI 应用：两个智能客服、一个 RAG 知识库问答、<br>
+        一个图像识别与一个语音识别。以下为各功能的说明与实际运行截图。
+      </p>
+      <div class="lbw-doc-stats">
+        <div class="lbw-doc-stat"><strong>5</strong><span>AI 功能</span></div>
+        <div class="lbw-doc-stat"><strong>8</strong><span>后端接口</span></div>
+        <div class="lbw-doc-stat"><strong>3</strong><span>大模型</span></div>
+        <div class="lbw-doc-stat"><strong>0</strong><span>前端第三方库</span></div>
+      </div>
+    </section>
+
+    <main class="lbw-doc">
+
+      <!-- 01 美食街客服 -->
+      <article class="lbw-panel lbw-doc-card">
+        <div class="lbw-doc-head">
+          <span class="lbw-doc-index">01</span>
+          <div>
+            <h2 class="lbw-doc-title">中华美食街 · 在线客服</h2>
+            <p class="lbw-doc-sub">限定范围的客服机器人，只答三类问题，越界引导留言</p>
+          </div>
+          <a class="lbw-doc-link" href="chat.html">打开页面 ↗</a>
+        </div>
+        <div class="lbw-doc-body">
+          <figure class="lbw-doc-shot">
+            <a href="images/lbw_docs/lbw_doc_chat.png" target="_blank" rel="noopener">
+              <img src="images/lbw_docs/lbw_doc_chat.png" alt="中华美食街在线客服截图" loading="lazy">
+            </a>
+            <figcaption>用户询问招牌菜与配送范围，客服「小味」依据固定资料作答</figcaption>
+          </figure>
+          <div class="lbw-doc-text">
+            <p>服务端强制注入客服人设「小味」，前端传入的 system 消息会被丢弃，因此限制无法被绕过。</p>
+            <ul class="lbw-doc-list">
+              <li>可回答：营业时间 10:00–22:00（21:30 停止接单）</li>
+              <li>可回答：8 道招牌菜（麻辣香锅、牛肉面、烧腊双拼等）</li>
+              <li>可回答：3 公里内配送，满 20 元起送、配送费 3 元</li>
+              <li>越界问题：礼貌说明范围，并引导用户留言</li>
+            </ul>
+            <div class="lbw-doc-meta">
+              <span>接口 <code>POST /api/chat</code></span>
+              <span>模型 <code>Qwen2.5-7B-Instruct</code></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 图书馆客服 -->
+      <article class="lbw-panel lbw-doc-card">
+        <div class="lbw-doc-head">
+          <span class="lbw-doc-index">02</span>
+          <div>
+            <h2 class="lbw-doc-title">图书馆在线客服「小星」</h2>
+            <p class="lbw-doc-sub">多轮对话 + 快捷问题，解答借阅、续借、逾期、办证</p>
+          </div>
+          <a class="lbw-doc-link" href="service.html">打开页面 ↗</a>
+        </div>
+        <div class="lbw-doc-body">
+          <figure class="lbw-doc-shot">
+            <a href="images/lbw_docs/lbw_doc_service.png" target="_blank" rel="noopener">
+              <img src="images/lbw_docs/lbw_doc_service.png" alt="图书馆在线客服截图" loading="lazy">
+            </a>
+            <figcaption>点击快捷问题「借阅期限」，客服返回借期与续借规则</figcaption>
+          </figure>
+          <div class="lbw-doc-text">
+            <p>面向图书馆场景的客服人设，回答围绕馆内规则展开；对话保留上下文，可连续追问。</p>
+            <ul class="lbw-doc-list">
+              <li>支持多轮上下文，Enter 发送、Shift + Enter 换行</li>
+              <li>内置 4 个快捷问题：借阅期限、续借规则、逾期处理、开放时间</li>
+              <li>回复中显示「思考中」动画，失败时红色气泡并回滚上下文</li>
+              <li>接口返回与错误信息输出到浏览器控制台</li>
+            </ul>
+            <div class="lbw-doc-meta">
+              <span>接口 <code>POST /api/service</code></span>
+              <span>模型 <code>Qwen2.5-7B-Instruct</code></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 知识库 -->
+      <article class="lbw-panel lbw-doc-card">
+        <div class="lbw-doc-head">
+          <span class="lbw-doc-index">03</span>
+          <div>
+            <h2 class="lbw-doc-title">知识库问答（RAG）</h2>
+            <p class="lbw-doc-sub">上传文档 → 解析切块入库 → 检索片段 → 大模型作答</p>
+          </div>
+          <a class="lbw-doc-link" href="kb.html">打开页面 ↗</a>
+        </div>
+        <div class="lbw-doc-body">
+          <figure class="lbw-doc-shot">
+            <a href="images/lbw_docs/lbw_doc_kb.png" target="_blank" rel="noopener">
+              <img src="images/lbw_docs/lbw_doc_kb.png" alt="知识库问答截图" loading="lazy">
+            </a>
+            <figcaption>提问「图书逾期会怎么处理」，回答下方列出引用来源与相关度</figcaption>
+          </figure>
+          <div class="lbw-doc-text">
+            <p>把馆内规则文档变成可检索的知识库，回答时只依据检索到的资料，减少模型编造。</p>
+            <ul class="lbw-doc-list">
+              <li>支持上传 txt / md / pdf / doc / docx / ppt / pptx（≤10MB）</li>
+              <li>解析后按 400 字切块、重叠 60 字，存入 MySQL 两张表</li>
+              <li>提问时按中文二元词重合度打分，取前 4 段拼进提示词</li>
+              <li>页面展示引用来源、片段序号与相关度；支持删除文件</li>
+            </ul>
+            <div class="lbw-doc-meta">
+              <span>接口 <code>POST /api/kb/upload</code></span>
+              <span>接口 <code>POST /api/kb/ask</code></span>
+              <span>模型 <code>Qwen2.5-7B-Instruct</code></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 图像识别 -->
+      <article class="lbw-panel lbw-doc-card">
+        <div class="lbw-doc-head">
+          <span class="lbw-doc-index">04</span>
+          <div>
+            <h2 class="lbw-doc-title">图像识别</h2>
+            <p class="lbw-doc-sub">上传图片，视觉大模型生成中文描述</p>
+          </div>
+          <a class="lbw-doc-link" href="vision.html">打开页面 ↗</a>
+        </div>
+        <div class="lbw-doc-body">
+          <figure class="lbw-doc-shot">
+            <a href="images/lbw_docs/lbw_doc_vision.png" target="_blank" rel="noopener">
+              <img src="images/lbw_docs/lbw_doc_vision.png" alt="图像识别截图" loading="lazy">
+            </a>
+            <figcaption>上传火箭发射图，模型识别出主体、配色与画面中的文字</figcaption>
+          </figure>
+          <div class="lbw-doc-text">
+            <p>图片在浏览器端仅做预览，实际识别由后端转成 base64 后调用视觉模型完成。</p>
+            <ul class="lbw-doc-list">
+              <li>支持 jpg / png / webp / gif / bmp，单张 ≤5MB</li>
+              <li>识别内容包含主体、场景、颜色细节与画面文字</li>
+              <li>请求参数与模型完整响应打印在服务端控制台</li>
+              <li>提示词限制 200 字以内，返回结果附模型名与 token 用量</li>
+            </ul>
+            <div class="lbw-doc-meta">
+              <span>接口 <code>POST /api/vision</code></span>
+              <span>模型 <code>Qwen3-VL-8B-Instruct</code></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 语音识别 -->
+      <article class="lbw-panel lbw-doc-card">
+        <div class="lbw-doc-head">
+          <span class="lbw-doc-index">05</span>
+          <div>
+            <h2 class="lbw-doc-title">语音识别</h2>
+            <p class="lbw-doc-sub">浏览器录音或上传音频，转写为文字</p>
+          </div>
+          <a class="lbw-doc-link" href="asr.html">打开页面 ↗</a>
+        </div>
+        <div class="lbw-doc-body">
+          <figure class="lbw-doc-shot">
+            <a href="images/lbw_docs/lbw_doc_asr.png" target="_blank" rel="noopener">
+              <img src="images/lbw_docs/lbw_doc_asr.png" alt="语音识别截图" loading="lazy">
+            </a>
+            <figcaption>上传一段中文语音，识别结果为完整句子，右侧显示音频时长</figcaption>
+          </figure>
+          <div class="lbw-doc-text">
+            <p>录音在浏览器内采集并按 16 位 PCM 编码为 WAV，避免默认 webm 格式的兼容问题。</p>
+            <ul class="lbw-doc-list">
+              <li>点击按钮即可录音，最长 60 秒，停止后自动识别</li>
+              <li>也支持上传 wav / mp3 / m4a / webm / ogg（≤10MB）</li>
+              <li>支持中文、英文等多语种转写</li>
+              <li>返回文字、音频时长与所用模型</li>
+            </ul>
+            <div class="lbw-doc-meta">
+              <span>接口 <code>POST /api/asr</code></span>
+              <span>模型 <code>qwen-audio-3.0-asr-flash</code></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 技术实现 -->
+      <section class="lbw-panel lbw-doc-card">
+        <div class="lbw-doc-head">
+          <span class="lbw-doc-index">06</span>
+          <div>
+            <h2 class="lbw-doc-title">技术实现</h2>
+            <p class="lbw-doc-sub">浏览器 → Express 代理 → 大模型服务，密钥只存在服务端</p>
+          </div>
+        </div>
+
+        <div class="lbw-doc-flow">
+          <div class="lbw-doc-flow-node">
+            <strong>浏览器</strong>
+            <span>原生 HTML / CSS / JS<br>fetch 调用接口</span>
+          </div>
+          <span class="lbw-doc-flow-arrow">→</span>
+          <div class="lbw-doc-flow-node">
+            <strong>Express 后端</strong>
+            <span>MVC 分层<br>参数校验 / 超时控制</span>
+          </div>
+          <span class="lbw-doc-flow-arrow">→</span>
+          <div class="lbw-doc-flow-node">
+            <strong>.env 密钥</strong>
+            <span>API Key 仅服务端读取<br>已加入 .gitignore</span>
+          </div>
+          <span class="lbw-doc-flow-arrow">→</span>
+          <div class="lbw-doc-flow-node">
+            <strong>大模型服务</strong>
+            <span>硅基流动 / 七牛云<br>OpenAI 兼容接口</span>
+          </div>
+        </div>
+
+        <div class="lbw-doc-text lbw-doc-text--wide">
+          <ul class="lbw-doc-list">
+            <li>所有接口统一返回 <code>{ code, msg, data }</code>，<code>code = 0</code> 表示成功</li>
+            <li>请求与响应数据会同时输出到浏览器控制台和服务端控制台，便于排查</li>
+            <li>客服、知识库、视觉与语音识别均设置超时，避免请求长期挂起</li>
+            <li>RAG 的知识库文件与片段保存在 MySQL：<code>lbw_kb_file</code>、<code>lbw_kb_chunk</code></li>
+          </ul>
+        </div>
+
+        <h3 class="lbw-doc-table-title">接口与模型一览</h3>
+        <div class="lbw-doc-table-wrap">
+          <table class="lbw-doc-table">
+            <thead>
+              <tr>
+                <th>功能</th>
+                <th>接口</th>
+                <th>模型</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>中华美食街客服</td><td><code>POST /api/chat</code></td><td>Qwen2.5-7B-Instruct</td></tr>
+              <tr><td>图书馆在线客服</td><td><code>POST /api/service</code></td><td>Qwen2.5-7B-Instruct</td></tr>
+              <tr><td>知识库问答</td><td><code>POST /api/kb/ask</code></td><td>Qwen2.5-7B-Instruct</td></tr>
+              <tr><td>知识库文件</td><td><code>POST /api/kb/upload</code></td><td>—</td></tr>
+              <tr><td>图像识别</td><td><code>POST /api/vision</code></td><td>Qwen3-VL-8B-Instruct</td></tr>
+              <tr><td>语音识别</td><td><code>POST /api/asr</code></td><td>qwen-audio-3.0-asr-flash</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lbw-footer">
+      <span>柳博文 · 24002120602</span>
+      <span class="lbw-footer-dot">·</span>
+      <span>星河书阁 · 校园图书借阅平台</span>
+    </footer>
+  </div>
+
+  <script src="js/lbw_canvas.js"></script>
+</body>
+</html>

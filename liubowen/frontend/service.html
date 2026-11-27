@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!--
+  姓名：柳博文 | 学号：24002120602 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：在线客服页，消息经后端 /api/service 调用七牛云 AI 模型
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线客服 | 星河书阁</title>
+  <link rel="stylesheet" href="css/lbw_style.css">
+</head>
+<body>
+  <canvas id="lbwBgCanvas" class="lbw-bg-canvas"></canvas>
+  <div class="lbw-bg-glow lbw-bg-glow--cyan"></div>
+  <div class="lbw-bg-glow lbw-bg-glow--violet"></div>
+
+  <div class="lbw-shell">
+    <header class="lbw-header">
+      <div class="lbw-brand">
+        <div class="lbw-avatar" aria-hidden="true">柳</div>
+        <div class="lbw-brand-text">
+          <p class="lbw-brand-name">柳博文</p>
+          <p class="lbw-brand-id">学号 24002120602</p>
+        </div>
+      </div>
+      <a class="lbw-back" href="index.html">← 返回首页</a>
+    </header>
+
+    <section class="lbw-page-hero">
+      <span class="lbw-badge">智能客服</span>
+      <h1 class="lbw-page-title">在线客服「小星」</h1>
+      <p class="lbw-page-desc">
+        借阅、续借、逾期、办证等问题都可以直接咨询，<br>
+        回答由硅基流动大模型生成，密钥仅保存在服务端 .env。
+      </p>
+      <div class="lbw-api-bar">
+        <span class="lbw-api-label">调用接口</span>
+        <span class="lbw-api-link">POST /api/service</span>
+        <span class="lbw-api-note" id="lbwServiceModel">硅基流动 · Qwen/Qwen2.5-7B-Instruct</span>
+      </div>
+    </section>
+
+    <main class="lbw-main">
+      <section class="lbw-chat-panel lbw-service-panel">
+        <div class="lbw-chat-head">
+          <span class="lbw-chat-status">
+            <i class="lbw-chat-dot" aria-hidden="true"></i>
+            客服小星在线
+          </span>
+          <button class="lbw-chat-clear" id="lbwServiceClear" type="button">清空对话</button>
+        </div>
+
+        <div class="lbw-chat-list" id="lbwServiceList" aria-live="polite"></div>
+
+        <div class="lbw-service-quick" id="lbwServiceQuick">
+          <button type="button" class="lbw-quick-btn" data-lbw-question="借阅一本书可以借多久？">借阅期限</button>
+          <button type="button" class="lbw-quick-btn" data-lbw-question="图书可以续借吗？能续借几次？">续借规则</button>
+          <button type="button" class="lbw-quick-btn" data-lbw-question="图书逾期了会怎么处理？">逾期处理</button>
+          <button type="button" class="lbw-quick-btn" data-lbw-question="图书馆的开放时间是什么时候？">开放时间</button>
+        </div>
+
+        <form class="lbw-chat-form" id="lbwServiceForm">
+          <textarea
+            class="lbw-chat-input"
+            id="lbwServiceInput"
+            rows="1"
+            maxlength="2000"
+            placeholder="请输入你的问题，Enter 发送，Shift + Enter 换行"></textarea>
+          <button class="lbw-chat-send" id="lbwServiceSend" type="submit">发送</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="lbw-footer">
+      <span>柳博文 · 24002120602</span>
+      <span class="lbw-footer-dot">·</span>
+      <span>星河书阁 · 校园图书借阅平台</span>
+    </footer>
+  </div>
+
+  <script src="js/lbw_canvas.js"></script>
+  <script src="js/lbw_service.js"></script>
+</body>
+</html>

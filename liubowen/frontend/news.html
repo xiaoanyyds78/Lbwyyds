@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  姓名：柳博文 | 学号：24002120602 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：科技新闻列表页，数据来自数据库表 lbw_news，通过 /api/news 获取
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻 | 星河书阁</title>
+  <link rel="stylesheet" href="css/lbw_style.css">
+</head>
+<body>
+  <canvas id="lbwBgCanvas" class="lbw-bg-canvas"></canvas>
+  <div class="lbw-bg-glow lbw-bg-glow--cyan"></div>
+  <div class="lbw-bg-glow lbw-bg-glow--violet"></div>
+
+  <div class="lbw-shell">
+    <header class="lbw-header">
+      <div class="lbw-brand">
+        <div class="lbw-avatar" aria-hidden="true">柳</div>
+        <div class="lbw-brand-text">
+          <p class="lbw-brand-name">柳博文</p>
+          <p class="lbw-brand-id">学号 24002120602</p>
+        </div>
+      </div>
+      <a class="lbw-back" href="index.html">← 返回首页</a>
+    </header>
+
+    <section class="lbw-page-hero">
+      <span class="lbw-badge">数据列表</span>
+      <h1 class="lbw-page-title">科技新闻</h1>
+      <p class="lbw-page-desc">
+        新闻数据存储于 MySQL 数据表 lbw_news，<br>
+        由后端接口统一查询后返回给页面渲染。
+      </p>
+      <div class="lbw-api-bar">
+        <span class="lbw-api-label">数据接口</span>
+        <a class="lbw-api-link" href="/api/news" target="_blank" rel="noopener">GET /api/news ↗</a>
+        <span class="lbw-api-note" id="lbwNewsTotal">加载中…</span>
+      </div>
+    </section>
+
+    <main class="lbw-main">
+      <div class="lbw-news-list" id="lbwNewsList" aria-live="polite">
+        <p class="lbw-state">正在加载新闻数据…</p>
+      </div>
+    </main>
+
+    <footer class="lbw-footer">
+      <span>柳博文 · 24002120602</span>
+      <span class="lbw-footer-dot">·</span>
+      <span>星河书阁 · 校园图书借阅平台</span>
+    </footer>
+  </div>
+
+  <script src="js/lbw_canvas.js"></script>
+  <script src="js/lbw_news.js"></script>
+</body>
+</html>

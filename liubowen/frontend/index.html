@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  姓名：柳博文 | 学号：24002120602 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：项目首页，展示个人信息、项目信息与全部已完成页面的导航入口
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星河书阁 · 校园图书借阅平台 | 柳博文</title>
+  <link rel="stylesheet" href="css/lbw_style.css">
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="lbwBgCanvas" class="lbw-bg-canvas"></canvas>
+  <div class="lbw-bg-glow lbw-bg-glow--cyan"></div>
+  <div class="lbw-bg-glow lbw-bg-glow--violet"></div>
+
+  <div class="lbw-shell">
+    <header class="lbw-header">
+      <div class="lbw-brand">
+        <div class="lbw-avatar" aria-hidden="true">柳</div>
+        <div class="lbw-brand-text">
+          <p class="lbw-brand-name">柳博文</p>
+          <p class="lbw-brand-id">学号 24002120602</p>
+        </div>
+      </div>
+      <p class="lbw-brand-course">网页设计课程作业</p>
+    </header>
+
+    <section class="lbw-hero">
+      <span class="lbw-badge">项目类别 · 自选</span>
+      <h1 class="lbw-hero-title">星河书阁</h1>
+      <p class="lbw-hero-subtitle">校园图书借阅平台</p>
+      <p class="lbw-hero-desc">
+        以原生 HTML、CSS、JavaScript 构建的课程作品站点，<br>
+        所有页面入口集中于此，随课程进度持续补充。
+      </p>
+      <ul class="lbw-meta">
+        <li class="lbw-chip">学号 24002120602</li>
+        <li class="lbw-chip">项目类别 自选</li>
+        <li class="lbw-chip">端口 8602</li>
+        <li class="lbw-chip">纯原生技术</li>
+      </ul>
+    </section>
+
+    <main class="lbw-main">
+      <div class="lbw-section-head">
+        <h2 class="lbw-section-title">页面导航</h2>
+        <span class="lbw-section-note" id="lbwPageCount">共 0 个页面</span>
+      </div>
+      <nav class="lbw-nav-grid" id="lbwNavGrid" aria-label="页面导航"></nav>
+      <noscript>
+        <ul class="lbw-noscript-links">
+          <li><a href="index.html">首页导航</a></li>
+          <li><a href="database.html">数据库连接测试</a></li>
+          <li><a href="news.html">科技新闻</a></li>
+          <li><a href="gallery.html">图文列表</a></li>
+          <li><a href="chat.html">美食街客服</a></li>
+          <li><a href="service.html">在线客服</a></li>
+          <li><a href="kb.html">知识库问答</a></li>
+          <li><a href="vision.html">图像识别</a></li>
+          <li><a href="asr.html">语音识别</a></li>
+          <li><a href="ai.html">AI 功能说明</a></li>
+        </ul>
+      </noscript>
+    </main>
+
+    <footer class="lbw-footer">
+      <span>柳博文 · 24002120602</span>
+      <span class="lbw-footer-dot">·</span>
+      <span>星河书阁 · 校园图书借阅平台</span>
+    </footer>
+  </div>
+
+  <script src="js/lbw_canvas.js"></script>
+  <script src="js/lbw_main.js"></script>
+</body>
+</html>

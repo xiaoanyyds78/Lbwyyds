@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  姓名：柳博文 | 学号：24002120602 |
+  时间：2026-11-20 | 大模型：DeepSeek-V4.1-Flash
+  说明：图文列表页，数据来自数据库表 lbw_gallery，通过 /api/gallery 获取
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 | 星河书阁</title>
+  <link rel="stylesheet" href="css/lbw_style.css">
+</head>
+<body>
+  <canvas id="lbwBgCanvas" class="lbw-bg-canvas"></canvas>
+  <div class="lbw-bg-glow lbw-bg-glow--cyan"></div>
+  <div class="lbw-bg-glow lbw-bg-glow--violet"></div>
+
+  <div class="lbw-shell">
+    <header class="lbw-header">
+      <div class="lbw-brand">
+        <div class="lbw-avatar" aria-hidden="true">柳</div>
+        <div class="lbw-brand-text">
+          <p class="lbw-brand-name">柳博文</p>
+          <p class="lbw-brand-id">学号 24002120602</p>
+        </div>
+      </div>
+      <a class="lbw-back" href="index.html">← 返回首页</a>
+    </header>
+
+    <section class="lbw-page-hero">
+      <span class="lbw-badge">图文展示</span>
+      <h1 class="lbw-page-title">科技图文</h1>
+      <p class="lbw-page-desc">
+        图文数据存储于 MySQL 数据表 lbw_gallery，<br>
+        图片与文字由后端接口统一返回后渲染。
+      </p>
+      <div class="lbw-api-bar">
+        <span class="lbw-api-label">数据接口</span>
+        <a class="lbw-api-link" href="/api/gallery" target="_blank" rel="noopener">GET /api/gallery ↗</a>
+        <span class="lbw-api-note" id="lbwGalleryTotal">加载中…</span>
+      </div>
+    </section>
+
+    <main class="lbw-main">
+      <div class="lbw-gallery-grid" id="lbwGalleryList" aria-live="polite">
+        <p class="lbw-state">正在加载图文数据…</p>
+      </div>
+    </main>
+
+    <footer class="lbw-footer">
+      <span>柳博文 · 24002120602</span>
+      <span class="lbw-footer-dot">·</span>
+      <span>星河书阁 · 校园图书借阅平台</span>
+    </footer>
+  </div>
+
+  <script src="js/lbw_canvas.js"></script>
+  <script src="js/lbw_gallery.js"></script>
+</body>
+</html>

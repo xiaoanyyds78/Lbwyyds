@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  姓名：柳博文 | 学号：24002120602 |
+  时间：2026-11-25 | 大模型：DeepSeek-V4.1-Flash
+  说明：图像识别页，上传图片后调用硅基流动视觉模型返回图片描述
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图像识别 | 星河书阁</title>
+  <link rel="stylesheet" href="css/lbw_style.css">
+</head>
+<body>
+  <canvas id="lbwBgCanvas" class="lbw-bg-canvas"></canvas>
+  <div class="lbw-bg-glow lbw-bg-glow--cyan"></div>
+  <div class="lbw-bg-glow lbw-bg-glow--violet"></div>
+
+  <div class="lbw-shell">
+    <header class="lbw-header">
+      <div class="lbw-brand">
+        <div class="lbw-avatar" aria-hidden="true">柳</div>
+        <div class="lbw-brand-text">
+          <p class="lbw-brand-name">柳博文</p>
+          <p class="lbw-brand-id">学号 24002120602</p>
+        </div>
+      </div>
+      <a class="lbw-back" href="index.html">← 返回首页</a>
+    </header>
+
+    <section class="lbw-page-hero">
+      <span class="lbw-badge">多模态</span>
+      <h1 class="lbw-page-title">图像识别</h1>
+      <p class="lbw-page-desc">
+        上传一张图片，由硅基流动视觉大模型识别并生成中文描述，<br>
+        请求与返回数据会同步输出到浏览器控制台和服务端控制台。
+      </p>
+      <div class="lbw-api-bar">
+        <span class="lbw-api-label">调用接口</span>
+        <span class="lbw-api-link">POST /api/vision</span>
+        <span class="lbw-api-note">模型 Qwen/Qwen3-VL-8B-Instruct</span>
+      </div>
+    </section>
+
+    <main class="lbw-main">
+      <div class="lbw-kb-layout">
+        <section class="lbw-panel lbw-kb-side">
+          <div class="lbw-kb-head">
+            <h2 class="lbw-section-title">选择图片</h2>
+          </div>
+
+          <form id="lbwVisionForm">
+            <label class="lbw-kb-drop" for="lbwVisionFile">
+              <input type="file" id="lbwVisionFile" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp" hidden>
+              <span id="lbwVisionName">点击选择图片</span>
+              <span class="lbw-kb-drop-tip">支持 jpg / png / webp / gif / bmp，≤5MB</span>
+            </label>
+
+            <div class="lbw-vision-preview" id="lbwVisionPreview">
+              <span class="lbw-vision-placeholder">图片预览区</span>
+              <img id="lbwVisionImg" alt="待识别的图片预览">
+            </div>
+
+            <button class="lbw-btn lbw-kb-upload-btn" id="lbwVisionBtn" type="submit">开始识别</button>
+          </form>
+
+          <p class="lbw-kb-msg" id="lbwVisionMsg"></p>
+        </section>
+
+        <section class="lbw-panel lbw-kb-main">
+          <div class="lbw-kb-head">
+            <h2 class="lbw-section-title">识别结果</h2>
+            <span class="lbw-section-note" id="lbwVisionModel">等待识别</span>
+          </div>
+
+          <div class="lbw-kb-answer" id="lbwVisionResult">上传图片后点击「开始识别」，这里会显示模型生成的图片描述。</div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="lbw-footer">
+      <span>柳博文 · 24002120602</span>
+      <span class="lbw-footer-dot">·</span>
+      <span>星河书阁 · 校园图书借阅平台</span>
+    </footer>
+  </div>
+
+  <script src="js/lbw_canvas.js"></script>
+  <script src="js/lbw_vision.js"></script>
+</body>
+</html>
