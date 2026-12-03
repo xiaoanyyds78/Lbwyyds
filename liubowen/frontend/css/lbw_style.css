@@ -213,6 +213,13 @@ body {
   animation: lbwFadeUp 0.8s ease 0.16s both;
 }
 
+/* 首页按“数据库应用 / AI 应用”分成两组，组间留出间距 */
+.lbw-group + .lbw-group {
+  display: block;
+  margin-top: 44px;
+  scroll-margin-top: 24px;
+}
+
 .lbw-section-head {
   display: flex;
   align-items: baseline;
