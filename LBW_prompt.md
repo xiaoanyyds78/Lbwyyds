@@ -799,3 +799,55 @@ AI 对话还是用不了
 ```
 
 ---
+
+## 记录 #63
+
+- **时间**：2026-12-16 12:27:24 (Asia/Shanghai)
+- **模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+
+```text
+参考`https://yinqinghua.github.io/yinqinghua605/`补全我没有的部分
+```
+
+- **补充选择**：只补课程练习类三项——JavaScript 对象页、课堂测试 11-4、Swiper 任务合集；移动端 FAQ、AI 截图页、魔搭指南均不做。
+
+---
+
+## 记录 #64
+
+- **时间**：2026-12-16 12:28:22 (Asia/Shanghai)
+- **模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+
+```text
+15和16删了
+```
+
+---
+
+## 记录 #65
+
+- **时间**：2026-12-16 12:34:01 (Asia/Shanghai)
+- **模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+
+```text
+参考`https://yinqinghua.github.io/yinqinghua605/`补全我没有的部分
+```
+
+- **补充选择**：JavaScript 对象、JavaScript 函数、数据类型与运算符。
+
+---
+
+## 记录 #66
+
+- **时间**：2026-12-16 12:35:46 (Asia/Shanghai)
+- **模型**：DeepSeek-V4.1-Flash
+- **提示词内容**：
+
+```text
+提交到Git
+```
+
+---

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<!--
+  作者：柳博文
+  建立时间：2026-12-16
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：JavaScript 函数讲解与函数实验台演示页
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JavaScript 函数的定义方式、参数、返回值、作用域闭包与回调课堂练习">
+    <title>JavaScript 函数 · 柳博文</title>
+    <style>
+        :root {
+            --lbw_ink: #18232d;
+            --lbw_muted: #66737d;
+            --lbw_paper: #f7f4ed;
+            --lbw_cream: #fffdf8;
+            --lbw_line: #d9ddd8;
+            --lbw_teal: #126e6e;
+            --lbw_teal-dark: #0b4d51;
+            --lbw_coral: #ef765f;
+            --lbw_yellow: #f4c95d;
+            --lbw_shadow: 0 18px 45px rgba(24, 35, 45, .11);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--lbw_ink);
+            background:
+                radial-gradient(circle at 8% 4%, rgba(239, 118, 95, .18), transparent 18rem),
+                linear-gradient(135deg, rgba(18, 110, 110, .06), transparent 45%),
+                var(--lbw_paper);
+            font-family: Georgia, "Microsoft YaHei", serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .lbw_topbar {
+            width: min(1100px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 26px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .lbw_back {
+            color: var(--lbw_teal-dark);
+            font: 700 13px "Microsoft YaHei", sans-serif;
+            text-decoration: none;
+        }
+
+        .lbw_back:hover {
+            text-decoration: underline;
+        }
+
+        .lbw_topbar-note {
+            color: var(--lbw_muted);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_hero {
+            width: min(1100px, calc(100% - 36px));
+            margin: 12px auto 0;
+            padding: 54px clamp(22px, 5vw, 64px) 58px;
+            position: relative;
+            overflow: hidden;
+            background: var(--lbw_teal);
+            color: var(--lbw_cream);
+            border-radius: 3px;
+            box-shadow: var(--lbw_shadow);
+        }
+
+        .lbw_hero::after {
+            content: "() =>";
+            position: absolute;
+            right: 30px;
+            bottom: -22px;
+            font: 700 110px/1 Consolas, monospace;
+            color: rgba(255, 253, 248, .12);
+        }
+
+        .lbw_eyebrow {
+            margin: 0 0 14px;
+            color: var(--lbw_yellow);
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: .16em;
+        }
+
+        .lbw_hero h1 {
+            margin: 0 0 14px;
+            font-size: clamp(30px, 5vw, 52px);
+            line-height: 1.15;
+        }
+
+        .lbw_hero p {
+            max-width: 620px;
+            margin: 0;
+            color: rgba(255, 253, 248, .82);
+            font: 15px/1.9 "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_wrap {
+            width: min(1100px, calc(100% - 36px));
+            margin: 46px auto 80px;
+        }
+
+        .lbw_section {
+            margin-bottom: 34px;
+            padding: 28px clamp(20px, 3vw, 34px);
+            background: var(--lbw_cream);
+            border: 1px solid var(--lbw_line);
+            border-radius: 3px;
+            box-shadow: 0 8px 22px rgba(24, 35, 45, .05);
+        }
+
+        .lbw_section-head {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--lbw_line);
+        }
+
+        .lbw_section-no {
+            color: var(--lbw_coral);
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: .1em;
+        }
+
+        .lbw_section-head h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .lbw_section p {
+            margin: 0 0 14px;
+            color: #4c5960;
+            font: 14px/1.9 "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_section p:last-child {
+            margin-bottom: 0;
+        }
+
+        code {
+            padding: 1px 6px;
+            background: #eef2ef;
+            border-radius: 3px;
+            color: var(--lbw_teal-dark);
+            font: 13px Consolas, "Courier New", monospace;
+        }
+
+        pre {
+            margin: 14px 0;
+            padding: 16px 18px;
+            overflow-x: auto;
+            background: #18232d;
+            color: #e8f0ec;
+            border-radius: 3px;
+            font: 13px/1.75 Consolas, "Courier New", monospace;
+        }
+
+        pre .lbw_k {
+            color: #8fd3c7;
+        }
+
+        pre .lbw_s {
+            color: #f2c26b;
+        }
+
+        pre .lbw_c {
+            color: #8b9aa3;
+        }
+
+        .lbw_table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+            font: 13px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_table th,
+        .lbw_table td {
+            padding: 9px 11px;
+            border: 1px solid var(--lbw_line);
+            text-align: left;
+        }
+
+        .lbw_table th {
+            background: #eef2ef;
+            color: var(--lbw_teal-dark);
+        }
+
+        .lbw_demo {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 22px;
+        }
+
+        .lbw_panel {
+            padding: 20px;
+            background: #f2f6f2;
+            border: 1px solid var(--lbw_line);
+            border-radius: 3px;
+        }
+
+        .lbw_panel h3 {
+            margin: 0 0 12px;
+            font: 700 15px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .lbw_btn {
+            padding: 8px 14px;
+            border: 1px solid var(--lbw_teal);
+            background: var(--lbw_cream);
+            color: var(--lbw_teal-dark);
+            border-radius: 999px;
+            cursor: pointer;
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .lbw_btn:hover,
+        .lbw_btn:focus-visible {
+            background: var(--lbw_teal);
+            color: var(--lbw_cream);
+            outline: none;
+        }
+
+        .lbw_output {
+            min-height: 206px;
+            max-height: 300px;
+            overflow: auto;
+            margin: 0;
+            background: #18232d;
+        }
+
+        .lbw_tip {
+            margin-top: 12px;
+            color: var(--lbw_muted);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        footer {
+            width: min(1100px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 20px 0 32px;
+            color: var(--lbw_muted);
+            border-top: 1px solid var(--lbw_line);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        @media (max-width: 760px) {
+            .lbw_demo {
+                grid-template-columns: 1fr;
+            }
+
+            .lbw_hero::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="lbw_topbar">
+        <a class="lbw_back" href="index.html">← 返回课堂目录</a>
+        <span class="lbw_topbar-note">柳博文 · 高级网页设计</span>
+    </header>
+
+    <section class="lbw_hero">
+        <p class="lbw_eyebrow">PRACTICE 05 · JAVASCRIPT FUNCTION</p>
+        <h1>JavaScript 函数</h1>
+        <p>函数把一段可复用的逻辑打包：给参数、得返回值。这一页梳理课堂上的定义方式、参数、返回值、作用域与回调，末尾配一个可以点的函数实验台。</p>
+    </section>
+
+    <main class="lbw_wrap">
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">01</span>
+                <h2>三种定义方式</h2>
+            </div>
+            <p>函数声明会整体提升，可以在定义之前调用；函数表达式和箭头函数必须先定义后使用。箭头函数没有自己的 <code>this</code> 与 <code>arguments</code>，写法更短。</p>
+            <pre><span class="lbw_c">// 1. 函数声明：会被提升，调用可以写在定义前面</span>
+<span class="lbw_k">function</span> lbw_add(a, b) {
+    <span class="lbw_k">return</span> a + b;
+}
+
+<span class="lbw_c">// 2. 函数表达式：赋值给变量，不会提升</span>
+<span class="lbw_k">const</span> lbw_sub = <span class="lbw_k">function</span> (a, b) {
+    <span class="lbw_k">return</span> a - b;
+};
+
+<span class="lbw_c">// 3. 箭头函数：单表达式可省略 return 与大括号</span>
+<span class="lbw_k">const</span> lbw_mul = (a, b) => a * b;</pre>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">02</span>
+                <h2>参数与返回值</h2>
+            </div>
+            <p>默认参数在实参为 <code>undefined</code> 时生效；剩余参数 <code>...rest</code> 把多余的实参收成数组；没有写 <code>return</code> 的函数返回 <code>undefined</code>。</p>
+            <pre><span class="lbw_k">function</span> lbw_greet(name = <span class="lbw_s">"同学"</span>) {          <span class="lbw_c">// 默认参数</span>
+    <span class="lbw_k">return</span> <span class="lbw_s">`你好，${name}`</span>;
+}
+
+<span class="lbw_k">function</span> lbw_sumAll(...nums) {                  <span class="lbw_c">// 剩余参数：收成数组</span>
+    <span class="lbw_k">return</span> nums.reduce((total, n) => total + n, 0);
+}
+
+lbw_greet();        <span class="lbw_c">// "你好，同学"</span>
+lbw_sumAll(1, 2, 3); <span class="lbw_c">// 6</span></pre>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">03</span>
+                <h2>作用域与闭包</h2>
+            </div>
+            <p>函数内部声明的变量外面看不见；内层函数引用外层函数的变量，外层执行完这些变量仍然保留，就形成了闭包——常用来做计数器或缓存。</p>
+            <pre><span class="lbw_k">function</span> lbw_createCounter() {
+    <span class="lbw_k">let</span> count = 0;                 <span class="lbw_c">// 外层变量被内层函数持有</span>
+    <span class="lbw_k">return</span> <span class="lbw_k">function</span> () {
+        count = count + 1;
+        <span class="lbw_k">return</span> count;              <span class="lbw_c">// 每次调用都在原值上累加</span>
+    };
+}
+<span class="lbw_k">const</span> lbw_next = lbw_createCounter();
+lbw_next();  <span class="lbw_c">// 1</span>
+lbw_next();  <span class="lbw_c">// 2</span></pre>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">04</span>
+                <h2>回调与高阶函数</h2>
+            </div>
+            <p>把函数当参数传进去叫回调；接收函数或返回函数的函数叫高阶函数。数组的 <code>map / filter / reduce</code> 是最常见的三个高阶函数。</p>
+            <table class="lbw_table">
+                <thead>
+                    <tr>
+                        <th>方法</th>
+                        <th>作用</th>
+                        <th>返回</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>map(fn)</code></td>
+                        <td>每个元素经过 fn 处理</td>
+                        <td>等长新数组</td>
+                    </tr>
+                    <tr>
+                        <td><code>filter(fn)</code></td>
+                        <td>保留 fn 返回 true 的元素</td>
+                        <td>筛选后的新数组</td>
+                    </tr>
+                    <tr>
+                        <td><code>reduce(fn, init)</code></td>
+                        <td>把数组累积成一个值</td>
+                        <td>累积结果</td>
+                    </tr>
+                </tbody>
+            </table>
+            <pre><span class="lbw_k">const</span> lbw_scores = [72, 85, 91, 60];
+lbw_scores.map((n) => n + 5);            <span class="lbw_c">// 每项加 5</span>
+lbw_scores.filter((n) => n >= 80);       <span class="lbw_c">// [85, 91]</span>
+lbw_scores.reduce((s, n) => s + n, 0);   <span class="lbw_c">// 308</span></pre>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">05</span>
+                <h2>this 的指向</h2>
+            </div>
+            <p><code>this</code> 由<strong>调用方式</strong>决定，不看定义位置。普通函数直接调用时，严格模式下 <code>this</code> 是 <code>undefined</code>；作为对象方法调用时指向该对象。</p>
+            <table class="lbw_table">
+                <thead>
+                    <tr>
+                        <th>调用方式</th>
+                        <th>this 指向</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>obj.fn()</code></td>
+                        <td>obj 本身</td>
+                    </tr>
+                    <tr>
+                        <td><code>fn()</code></td>
+                        <td>严格模式下 undefined</td>
+                    </tr>
+                    <tr>
+                        <td><code>fn.call(obj)</code> / <code>apply</code></td>
+                        <td>传入的第一个参数</td>
+                    </tr>
+                    <tr>
+                        <td>箭头函数</td>
+                        <td>继承外层作用域的 this</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">06</span>
+                <h2>动手试：函数实验台</h2>
+            </div>
+            <div class="lbw_demo">
+                <div class="lbw_panel">
+                    <h3>调用按钮</h3>
+                    <div class="lbw_btn-row">
+                        <button class="lbw_btn" type="button" data-lbw-fn="add">lbw_add(3, 5)</button>
+                        <button class="lbw_btn" type="button" data-lbw-fn="greet">lbw_greet()</button>
+                        <button class="lbw_btn" type="button" data-lbw-fn="sumAll">lbw_sumAll(1, 2, 3, 4)</button>
+                        <button class="lbw_btn" type="button" data-lbw-fn="counter">闭包计数器 ×1</button>
+                        <button class="lbw_btn" type="button" data-lbw-fn="higher">map + filter + reduce</button>
+                        <button class="lbw_btn" type="button" data-lbw-fn="clear">清空输出</button>
+                    </div>
+                    <p class="lbw_tip">「闭包计数器」连点两次会得到 1、2，说明外层变量 count 一直保留在内存里。</p>
+                </div>
+                <pre class="lbw_output" id="lbw_fn-output" aria-live="polite"></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>柳博文 · 24002120602 · 高级网页设计课堂实践 · 原生 HTML / CSS / JavaScript</footer>
+
+    <script src="js/lbw-function.js"></script>
+</body>
+
+</html>

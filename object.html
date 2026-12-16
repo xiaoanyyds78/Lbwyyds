@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<!--
+  作者：柳博文
+  建立时间：2026-12-16
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：JavaScript 对象讲解与交互演示页
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="JavaScript 对象的创建、属性访问、方法、遍历与序列化课堂练习">
+    <title>JavaScript 对象 · 柳博文</title>
+    <style>
+        :root {
+            --lbw_ink: #18232d;
+            --lbw_muted: #66737d;
+            --lbw_paper: #f7f4ed;
+            --lbw_cream: #fffdf8;
+            --lbw_line: #d9ddd8;
+            --lbw_teal: #126e6e;
+            --lbw_teal-dark: #0b4d51;
+            --lbw_coral: #ef765f;
+            --lbw_yellow: #f4c95d;
+            --lbw_shadow: 0 18px 45px rgba(24, 35, 45, .11);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--lbw_ink);
+            background:
+                radial-gradient(circle at 90% 4%, rgba(244, 201, 93, .3), transparent 20rem),
+                linear-gradient(135deg, rgba(18, 110, 110, .06), transparent 45%),
+                var(--lbw_paper);
+            font-family: Georgia, "Microsoft YaHei", serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .lbw_topbar {
+            width: min(1100px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 26px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .lbw_back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--lbw_teal-dark);
+            font: 700 13px "Microsoft YaHei", sans-serif;
+            text-decoration: none;
+        }
+
+        .lbw_back:hover {
+            text-decoration: underline;
+        }
+
+        .lbw_topbar-note {
+            color: var(--lbw_muted);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_hero {
+            width: min(1100px, calc(100% - 36px));
+            margin: 12px auto 0;
+            padding: 54px clamp(22px, 5vw, 64px) 58px;
+            position: relative;
+            overflow: hidden;
+            background: var(--lbw_teal);
+            color: var(--lbw_cream);
+            border-radius: 3px;
+            box-shadow: var(--lbw_shadow);
+        }
+
+        .lbw_hero::after {
+            content: "{}";
+            position: absolute;
+            right: 34px;
+            bottom: -34px;
+            font: 700 150px/1 Georgia, serif;
+            color: rgba(255, 253, 248, .12);
+        }
+
+        .lbw_eyebrow {
+            margin: 0 0 14px;
+            color: var(--lbw_yellow);
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: .16em;
+        }
+
+        .lbw_hero h1 {
+            margin: 0 0 14px;
+            font-size: clamp(30px, 5vw, 52px);
+            line-height: 1.15;
+        }
+
+        .lbw_hero p {
+            max-width: 620px;
+            margin: 0;
+            color: rgba(255, 253, 248, .82);
+            font: 15px/1.9 "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_wrap {
+            width: min(1100px, calc(100% - 36px));
+            margin: 46px auto 80px;
+        }
+
+        .lbw_section {
+            margin-bottom: 34px;
+            padding: 28px clamp(20px, 3vw, 34px);
+            background: var(--lbw_cream);
+            border: 1px solid var(--lbw_line);
+            border-radius: 3px;
+            box-shadow: 0 8px 22px rgba(24, 35, 45, .05);
+        }
+
+        .lbw_section-head {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--lbw_line);
+        }
+
+        .lbw_section-no {
+            color: var(--lbw_coral);
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: .1em;
+        }
+
+        .lbw_section-head h2 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .lbw_section p {
+            margin: 0 0 14px;
+            color: #4c5960;
+            font: 14px/1.9 "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_section p:last-child {
+            margin-bottom: 0;
+        }
+
+        code {
+            padding: 1px 6px;
+            background: #eef2ef;
+            border-radius: 3px;
+            color: var(--lbw_teal-dark);
+            font: 13px Consolas, "Courier New", monospace;
+        }
+
+        pre {
+            margin: 14px 0;
+            padding: 16px 18px;
+            overflow-x: auto;
+            background: #18232d;
+            color: #e8f0ec;
+            border-radius: 3px;
+            font: 13px/1.75 Consolas, "Courier New", monospace;
+        }
+
+        pre .lbw_k {
+            color: #8fd3c7;
+        }
+
+        pre .lbw_s {
+            color: #f2c26b;
+        }
+
+        pre .lbw_c {
+            color: #8b9aa3;
+        }
+
+        .lbw_demo {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 22px;
+        }
+
+        .lbw_panel {
+            padding: 20px;
+            background: #f2f6f2;
+            border: 1px solid var(--lbw_line);
+            border-radius: 3px;
+        }
+
+        .lbw_panel h3 {
+            margin: 0 0 12px;
+            font: 700 15px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .lbw_btn {
+            padding: 8px 14px;
+            border: 1px solid var(--lbw_teal);
+            background: var(--lbw_cream);
+            color: var(--lbw_teal-dark);
+            border-radius: 999px;
+            cursor: pointer;
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .lbw_btn:hover,
+        .lbw_btn:focus-visible {
+            background: var(--lbw_teal);
+            color: var(--lbw_cream);
+            outline: none;
+        }
+
+        .lbw_output {
+            min-height: 206px;
+            max-height: 300px;
+            overflow: auto;
+            margin: 0;
+            background: #18232d;
+        }
+
+        .lbw_tip {
+            margin-top: 12px;
+            color: var(--lbw_muted);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_table {
+            width: 100%;
+            margin-top: 12px;
+            border-collapse: collapse;
+            font: 13px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_table th,
+        .lbw_table td {
+            padding: 9px 11px;
+            border: 1px solid var(--lbw_line);
+            text-align: left;
+        }
+
+        .lbw_table th {
+            background: #eef2ef;
+            color: var(--lbw_teal-dark);
+        }
+
+        footer {
+            width: min(1100px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 20px 0 32px;
+            color: var(--lbw_muted);
+            border-top: 1px solid var(--lbw_line);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        @media (max-width: 760px) {
+            .lbw_demo {
+                grid-template-columns: 1fr;
+            }
+
+            .lbw_hero::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="lbw_topbar">
+        <a class="lbw_back" href="index.html">← 返回课堂目录</a>
+        <span class="lbw_topbar-note">柳博文 · 高级网页设计</span>
+    </header>
+
+    <section class="lbw_hero">
+        <p class="lbw_eyebrow">PRACTICE 04 · JAVASCRIPT OBJECT</p>
+        <h1>JavaScript 对象</h1>
+        <p>对象把一组相关的数据和行为装在一起：属性存数据，方法写逻辑。这一页把课堂上的五个知识点连起来，并配一个可以点的图书对象演示。</p>
+    </section>
+
+    <main class="lbw_wrap">
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">01</span>
+                <h2>对象的创建</h2>
+            </div>
+            <p>最常用的是对象字面量，键值对用逗号分隔；也可以用构造函数配合 <code>new</code> 创建同类型的多个对象。</p>
+            <pre><span class="lbw_c">// 字面量：最常见，直接写键值对</span>
+<span class="lbw_k">const</span> lbw_book = { title: <span class="lbw_s">"骆驼祥子"</span>, author: <span class="lbw_s">"老舍"</span>, price: 32 };
+
+<span class="lbw_c">// 构造函数：批量创建结构相同的对象，首字母习惯大写</span>
+<span class="lbw_k">function</span> LbwBook(title, author, price) {
+    <span class="lbw_k">this</span>.title = title;
+    <span class="lbw_k">this</span>.author = author;
+    <span class="lbw_k">this</span>.price = price;
+}
+<span class="lbw_k">const</span> lbw_book2 = <span class="lbw_k">new</span> LbwBook(<span class="lbw_s">"边城"</span>, <span class="lbw_s">"沈从文"</span>, 28);</pre>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">02</span>
+                <h2>属性的访问与修改</h2>
+            </div>
+            <p>属性名固定时用点语法，属性名存在变量里或含特殊字符时用方括号。三种取值结果要分清：<code>undefined</code> 表示没有这个属性，<code>null</code> 表示有属性但值是空。</p>
+            <pre><span class="lbw_k">const</span> lbw_book = { title: <span class="lbw_s">"骆驼祥子"</span>, price: 32 };
+
+lbw_book.price = 36;              <span class="lbw_c">// 修改已有属性</span>
+lbw_book.year = 1936;             <span class="lbw_c">// 新增属性：对象是动态的</span>
+<span class="lbw_k">delete</span> lbw_book.year;            <span class="lbw_c">// 删除属性</span>
+
+<span class="lbw_k">const</span> lbw_key = <span class="lbw_s">"title"</span>;
+lbw_book[lbw_key];                <span class="lbw_c">// 方括号：键名来自变量</span>
+lbw_book.<span class="lbw_s">isbn</span>;                     <span class="lbw_c">// undefined：没有这个属性</span></pre>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">03</span>
+                <h2>对象的方法与 this</h2>
+            </div>
+            <p>属性值是函数时，这个属性就叫方法。<code>this</code> 指向调用方法的那个对象，所以同一份方法可以服务不同对象。</p>
+            <pre><span class="lbw_k">const</span> lbw_book = {
+    title: <span class="lbw_s">"骆驼祥子"</span>,
+    price: 32,
+    <span class="lbw_c">// 方法里的 this 就是 lbw_book 本身</span>
+    describe() {
+        <span class="lbw_k">return</span> <span class="lbw_s">`《${this.title}》售价 ${this.price} 元`</span>;
+    }
+};
+lbw_book.describe();   <span class="lbw_c">// "《骆驼祥子》售价 32 元"</span></pre>
+            <p class="lbw_tip">注意：把方法单独赋值给变量再调用，<code>this</code> 会丢失（变成 <code>undefined</code>），所以不要写 <code>const fn = lbw_book.describe; fn();</code>。</p>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">04</span>
+                <h2>遍历对象</h2>
+            </div>
+            <p><code>for...in</code> 遍历键名；<code>Object.keys / values / entries</code> 把键、值或键值对转成数组，方便配合 <code>forEach</code>。</p>
+            <table class="lbw_table">
+                <thead>
+                    <tr>
+                        <th>写法</th>
+                        <th>得到</th>
+                        <th>典型用途</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>for (const k in obj)</code></td>
+                        <td>键名（字符串）</td>
+                        <td>逐个属性处理</td>
+                    </tr>
+                    <tr>
+                        <td><code>Object.keys(obj)</code></td>
+                        <td>键名数组</td>
+                        <td>统计属性个数、拼接列表</td>
+                    </tr>
+                    <tr>
+                        <td><code>Object.values(obj)</code></td>
+                        <td>值数组</td>
+                        <td>求和、最大值</td>
+                    </tr>
+                    <tr>
+                        <td><code>Object.entries(obj)</code></td>
+                        <td>[键, 值] 数组</td>
+                        <td>同时拿到键和值</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">05</span>
+                <h2>复制、合并与序列化</h2>
+            </div>
+            <p>展开运算符和 <code>Object.assign</code> 都是<strong>浅拷贝</strong>：第一层属性复制成功，嵌套对象仍然共用同一份引用。<code>JSON.stringify</code> 与 <code>JSON.parse</code> 用于对象与字符串互转，也是常见的深拷贝写法。</p>
+            <pre><span class="lbw_k">const</span> lbw_base = { title: <span class="lbw_s">"骆驼祥子"</span>, price: 32 };
+<span class="lbw_k">const</span> lbw_copy = { ...lbw_base, price: 36 };      <span class="lbw_c">// 复制并覆盖价格</span>
+<span class="lbw_k">const</span> lbw_merged = Object.assign({}, lbw_base, { stock: 12 });
+
+<span class="lbw_k">const</span> lbw_text = JSON.stringify(lbw_merged);     <span class="lbw_c">// 对象 → 字符串</span>
+<span class="lbw_k">const</span> lbw_obj = JSON.parse(lbw_text);             <span class="lbw_c">// 字符串 → 对象</span></pre>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">06</span>
+                <h2>动手试：图书对象</h2>
+            </div>
+            <div class="lbw_demo">
+                <div class="lbw_panel">
+                    <h3>操作按钮</h3>
+                    <div class="lbw_btn-row">
+                        <button class="lbw_btn" type="button" data-lbw-action="add">新增属性 year</button>
+                        <button class="lbw_btn" type="button" data-lbw-action="update">修改 price</button>
+                        <button class="lbw_btn" type="button" data-lbw-action="remove">删除 price</button>
+                        <button class="lbw_btn" type="button" data-lbw-action="iterate">遍历输出</button>
+                        <button class="lbw_btn" type="button" data-lbw-action="json">JSON 序列化</button>
+                        <button class="lbw_btn" type="button" data-lbw-action="reset">重置对象</button>
+                    </div>
+                    <p class="lbw_tip">输出区会实时打印当前对象的键值，方便观察新增、修改、删除带来的变化。</p>
+                </div>
+                <pre class="lbw_output" id="lbw_output" aria-live="polite"></pre>
+            </div>
+        </section>
+    </main>
+
+    <footer>柳博文 · 24002120602 · 高级网页设计课堂实践 · 原生 HTML / CSS / JavaScript</footer>
+
+    <script src="js/lbw-object.js"></script>
+</body>
+
+</html>
