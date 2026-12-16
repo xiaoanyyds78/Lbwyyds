@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG图标</title>
+    <script src="https://at.alicdn.com/t/c/font_5235554_e5aa8zjoqtf.js"></script>
+    <link rel="stylesheet" href="./css/svg.css">
+    <style>
+</style>
+</head>
+<body>
+   <h3>SVG图标</h3>
+    <div class="lbw_tab-nav">
+        <div class="lbw_tab-item lbw_active" onclick="lbw_changeTab(this)">
+            <svg class="lbw_icon" aria-hidden="true">
+                <use xlink:href="#icon-shouye"></use>
+            </svg>
+              <span>首页</span>
+              <!--div.budge-dot回车-->
+            <div class="lbw_budge-dot" id="lbw_budge-home"></div>
+        </div>
+         <div class="lbw_tab-item" onclick="lbw_changeTab(this)">
+            <svg class="lbw_icon" aria-hidden="true">
+                <use xlink:href="#icon-wode"></use>
+            </svg>
+              <span>我的</span>
+              <!--div.budge-num数字红点-->
+              <div class="lbw_budge-num" id="lbw_budge-plan">6</div>
+        </div>
+         <div class="lbw_tab-item" onclick="lbw_changeTab(this)">
+            <svg class="lbw_icon" aria-hidden="true">
+                <use xlink:href="#icon-gouwucheman"></use>
+            </svg>
+              <span>购物车</span>
+                <!--div.budge-dot max数字红点-->
+                <div class="lbw_budge-dot lbw_max" id="lbw_budge-collect"></div>
+        </div>
+         <div class="lbw_tab-item" onclick="lbw_changeTab(this)">
+            <svg class="lbw_icon" aria-hidden="true">
+                <use xlink:href="#icon-shoucang"></use>
+            </svg>
+              <span>收藏</span>
+              <!--div.budge-border数字红点-->
+                <div class="lbw_budge-border">
+        100+</div>
+    </div>
+    <script>
+        // 写一个函数，当我点击当天的item时候，颜色发生变化
+        function lbw_changeTab(lbw_current){
+            let lbw_tabs=document.querySelectorAll('.lbw_tab-item');
+            for(let lbw_i=0;lbw_i<lbw_tabs.length;lbw_i++){
+                lbw_tabs[lbw_i].classList.remove('lbw_active');
+            }
+        //2.给当前点击的加上active高亮
+        lbw_current.classList.add('lbw_active');
+        }
+    </script>
+</body>
+</html>
