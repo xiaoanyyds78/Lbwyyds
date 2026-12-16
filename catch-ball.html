@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  作者：柳博文
+  建立时间：2026-12-16
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：接球小游戏（挡板接落球）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="用挡板接住不断落下的球：接住加一分，漏接扣分并损失一条命">
+    <title>接球小游戏 · 柳博文</title>
+    <link rel="stylesheet" href="css/lbw_catch-ball.css">
+</head>
+
+<body>
+    <header class="lbw_topbar">
+        <a class="lbw_back" href="index.html">← 返回课堂目录</a>
+        <span class="lbw_topbar-note">柳博文 · 高级网页设计</span>
+    </header>
+
+    <main class="lbw_game-shell">
+        <div class="lbw_game">
+            <section class="lbw_hud" aria-label="本局数据">
+                <div class="lbw_hud-cell">
+                    <span class="lbw_hud-label">得分</span>
+                    <strong class="lbw_hud-value" id="lbw_catchScore">0</strong>
+                </div>
+                <div class="lbw_hud-cell">
+                    <span class="lbw_hud-label">接住 / 漏接</span>
+                    <strong class="lbw_hud-value lbw_hud-small" id="lbw_catchCount">0 / 0</strong>
+                </div>
+                <div class="lbw_hud-cell">
+                    <span class="lbw_hud-label">生命</span>
+                    <strong class="lbw_hud-value lbw_hud-small" id="lbw_catchLives">♥ ♥ ♥</strong>
+                </div>
+                <div class="lbw_hud-cell lbw_hud-right">
+                    <span class="lbw_hud-label">倒计时</span>
+                    <strong class="lbw_hud-value" id="lbw_catchClock">01:00</strong>
+                </div>
+            </section>
+
+            <div class="lbw_stage" id="lbw_stage">
+                <canvas id="lbw_canvas" class="lbw_canvas" aria-label="接球游戏画面"></canvas>
+
+                <div class="lbw_layer" id="lbw_startLayer">
+                    <div class="lbw_layer-card">
+                        <p class="lbw_layer-eyebrow">CATCH THE DROP · 60s</p>
+                        <h1 class="lbw_layer-title">接球</h1>
+                        <p class="lbw_layer-copy">左右移动底部挡板，接住从上方落下的球。接住一个加一分，漏一个扣一分并失去一条命，三条命用完或时间到就结束。</p>
+                        <ul class="lbw_rules">
+                            <li>电脑：鼠标移动 / ← → 键 / A D 键</li>
+                            <li>手机：手指在画面上左右拖动</li>
+                            <li>时间越久，球落得越快</li>
+                        </ul>
+                        <button class="lbw_btn" id="lbw_startBtn" type="button">开始游戏</button>
+                    </div>
+                </div>
+
+                <div class="lbw_layer" id="lbw_endLayer" hidden>
+                    <div class="lbw_layer-card">
+                        <p class="lbw_layer-eyebrow">GAME OVER · 本局结算</p>
+                        <h2 class="lbw_layer-title lbw_end-score" id="lbw_endScore">0</h2>
+                        <p class="lbw_new-record" id="lbw_newRecord" hidden>新纪录</p>
+                        <dl class="lbw_end-stats">
+                            <div>
+                                <dt>接住</dt>
+                                <dd id="lbw_endCaught">0</dd>
+                            </div>
+                            <div>
+                                <dt>漏接</dt>
+                                <dd id="lbw_endMissed">0</dd>
+                            </div>
+                            <div>
+                                <dt>最高分</dt>
+                                <dd id="lbw_endBest">0</dd>
+                            </div>
+                        </dl>
+                        <button class="lbw_btn" id="lbw_restartBtn" type="button">再来一局</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/lbw_catch-ball.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<!--
+  作者：柳博文
+  建立时间：2026-12-16
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：成绩分析面板（等级一 · 静态统计）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="用 JavaScript 数组与 reduce 计算班级总分、平均分，并渲染成绩表格">
+    <title>成绩分析面板 · 等级一 · 柳博文</title>
+    <link rel="stylesheet" href="css/lbw_scoreboard.css">
+</head>
+
+<body>
+    <header class="lbw_topbar">
+        <a class="lbw_back" href="index.html">← 返回课堂目录</a>
+        <span class="lbw_topbar-note">柳博文 · 高级网页设计</span>
+    </header>
+
+    <section class="lbw_hero">
+        <p class="lbw_eyebrow">PRACTICE · SCORE BOARD Ⅰ</p>
+        <h1>成绩分析面板 · 等级一</h1>
+        <p>把八位同学的语文、数学、英语成绩写成数组，用 <code>reduce</code> 和 <code>map</code> 算出总分、平均分与等级，再渲染成一张成绩表。这一版只做静态统计：不排序、不筛选、不画图。</p>
+    </section>
+
+    <main class="lbw_wrap">
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">01</span>
+                <h2>数据概览</h2>
+            </div>
+            <div class="lbw_stat-grid">
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">班级人数</p>
+                    <p class="lbw_stat-value" id="lbw_statCount">—<small>人</small></p>
+                </div>
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">平均总分</p>
+                    <p class="lbw_stat-value" id="lbw_statAvg">—<small>分</small></p>
+                    <p class="lbw_stat-note" id="lbw_statAvgNote">三科合计的平均值</p>
+                </div>
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">最高总分</p>
+                    <p class="lbw_stat-value" id="lbw_statMax">—<small>分</small></p>
+                    <p class="lbw_stat-note" id="lbw_statMaxNote">—</p>
+                </div>
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">最低总分</p>
+                    <p class="lbw_stat-value" id="lbw_statMin">—<small>分</small></p>
+                    <p class="lbw_stat-note" id="lbw_statMinNote">—</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">02</span>
+                <h2>成绩明细</h2>
+            </div>
+            <p class="lbw_section-note">等级规则：平均分 ≥ 85 为 A，≥ 70 为 B，≥ 60 为 C，低于 60 为 D；单科低于 60 分用红字标出。</p>
+            <div class="lbw_table-wrap">
+                <table class="lbw_table">
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>姓名</th>
+                            <th class="lbw_num">语文</th>
+                            <th class="lbw_num">数学</th>
+                            <th class="lbw_num">英语</th>
+                            <th class="lbw_num">总分</th>
+                            <th class="lbw_num">平均分</th>
+                            <th>等级</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lbw_scoreBody"></tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">班级平均</td>
+                            <td class="lbw_num" id="lbw_footChinese">—</td>
+                            <td class="lbw_num" id="lbw_footMath">—</td>
+                            <td class="lbw_num" id="lbw_footEnglish">—</td>
+                            <td class="lbw_num" id="lbw_footTotal">—</td>
+                            <td class="lbw_num" id="lbw_footAverage">—</td>
+                            <td>—</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">03</span>
+                <h2>计算说明</h2>
+            </div>
+            <p class="lbw_section-note">页面没有任何图表库，总分和平均分都是循环算出来的：</p>
+            <pre><span class="lbw_c">// 总分：三科相加</span>
+<span class="lbw_k">function</span> lbw_getTotal(lbw_student) {
+    <span class="lbw_k">return</span> lbw_student.chinese + lbw_student.math + lbw_student.english;
+}
+
+<span class="lbw_c">// 平均分：总分除以科目数，保留一位小数</span>
+<span class="lbw_k">function</span> lbw_getAverage(lbw_student) {
+    <span class="lbw_k">return</span> lbw_getTotal(lbw_student) / 3;
+}
+
+<span class="lbw_c">// 班级总分平均：先把每个人的总分取出来，再求平均</span>
+<span class="lbw_k">const</span> lbw_avgTotal = lbw_students.reduce(<span class="lbw_k">function</span> (lbw_sum, lbw_item) {
+    <span class="lbw_k">return</span> lbw_sum + lbw_getTotal(lbw_item);
+}, 0) / lbw_students.length;</pre>
+        </section>
+    </main>
+
+    <footer>柳博文的《高级网页设计》课堂实践 · 原生 HTML / CSS / JavaScript</footer>
+
+    <script src="js/lbw_scoreboard-lv1.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+  作者：柳博文
+  建立时间：2026-12-16
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：成绩分析面板（等级二 · 排序筛选与图表）
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="成绩分析面板进阶版：排序、筛选、及格率统计与 Canvas 手绘柱状图">
+    <title>成绩分析面板 · 等级二 · 柳博文</title>
+    <link rel="stylesheet" href="css/lbw_scoreboard.css">
+</head>
+
+<body>
+    <header class="lbw_topbar">
+        <a class="lbw_back" href="index.html">← 返回课堂目录</a>
+        <span class="lbw_topbar-note">柳博文 · 高级网页设计</span>
+    </header>
+
+    <section class="lbw_hero">
+        <p class="lbw_eyebrow">PRACTICE · SCORE BOARD Ⅱ</p>
+        <h1>成绩分析面板 · 等级二</h1>
+        <p>在等级一的基础上加上交互：点击表头或下拉框切换排序依据，输入关键字搜索姓名，按等级筛选，再用 Canvas 手绘柱状图呈现分数对比与等级分布。</p>
+    </section>
+
+    <main class="lbw_wrap">
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">01</span>
+                <h2>实时概览</h2>
+            </div>
+            <p class="lbw_section-note">以下数字会随筛选条件实时变化。</p>
+            <div class="lbw_stat-grid">
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">当前人数</p>
+                    <p class="lbw_stat-value" id="lbw_statCount">—<small>人</small></p>
+                </div>
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">平均总分</p>
+                    <p class="lbw_stat-value" id="lbw_statAvg">—<small>分</small></p>
+                </div>
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">最高总分</p>
+                    <p class="lbw_stat-value" id="lbw_statMax">—<small>分</small></p>
+                    <p class="lbw_stat-note" id="lbw_statMaxNote">—</p>
+                </div>
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">最低总分</p>
+                    <p class="lbw_stat-value" id="lbw_statMin">—<small>分</small></p>
+                    <p class="lbw_stat-note" id="lbw_statMinNote">—</p>
+                </div>
+                <div class="lbw_stat">
+                    <p class="lbw_stat-label">及格率</p>
+                    <p class="lbw_stat-value" id="lbw_statPass">—<small>%</small></p>
+                    <p class="lbw_stat-note">平均分不低于 60 记为及格</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">02</span>
+                <h2>筛选与排序</h2>
+            </div>
+            <div class="lbw_controls">
+                <label class="lbw_field">
+                    搜索姓名
+                    <input id="lbw_search" type="search" placeholder="输入姓名关键字" autocomplete="off">
+                </label>
+                <label class="lbw_field">
+                    排序依据
+                    <select id="lbw_metric">
+                        <option value="total">总分</option>
+                        <option value="average">平均分</option>
+                        <option value="chinese">语文</option>
+                        <option value="math">数学</option>
+                        <option value="english">英语</option>
+                    </select>
+                </label>
+                <div class="lbw_field">
+                    排序方向
+                    <div class="lbw_chip-row" id="lbw_dirRow">
+                        <button class="lbw_chip lbw_chip-active" type="button" data-lbw-dir="desc">从高到低</button>
+                        <button class="lbw_chip" type="button" data-lbw-dir="asc">从低到高</button>
+                    </div>
+                </div>
+                <div class="lbw_field">
+                    等级筛选
+                    <div class="lbw_chip-row" id="lbw_gradeRow">
+                        <button class="lbw_chip lbw_chip-active" type="button" data-lbw-grade="all">全部</button>
+                        <button class="lbw_chip" type="button" data-lbw-grade="a">A</button>
+                        <button class="lbw_chip" type="button" data-lbw-grade="b">B</button>
+                        <button class="lbw_chip" type="button" data-lbw-grade="c">C</button>
+                        <button class="lbw_chip" type="button" data-lbw-grade="d">D</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">03</span>
+                <h2>成绩明细</h2>
+            </div>
+            <p class="lbw_section-note">点击「语文 / 数学 / 英语 / 总分 / 平均分」表头即可切换排序依据，再点一次反向排序。</p>
+            <div class="lbw_table-wrap">
+                <table class="lbw_table">
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>姓名</th>
+                            <th class="lbw_num"><button class="lbw_sort-btn" type="button" data-lbw-metric="chinese">语文</button></th>
+                            <th class="lbw_num"><button class="lbw_sort-btn" type="button" data-lbw-metric="math">数学</button></th>
+                            <th class="lbw_num"><button class="lbw_sort-btn" type="button" data-lbw-metric="english">英语</button></th>
+                            <th class="lbw_num"><button class="lbw_sort-btn" type="button" data-lbw-metric="total">总分</button></th>
+                            <th class="lbw_num"><button class="lbw_sort-btn" type="button" data-lbw-metric="average">平均分</button></th>
+                            <th>等级</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lbw_scoreBody"></tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">当前筛选平均</td>
+                            <td class="lbw_num" id="lbw_footChinese">—</td>
+                            <td class="lbw_num" id="lbw_footMath">—</td>
+                            <td class="lbw_num" id="lbw_footEnglish">—</td>
+                            <td class="lbw_num" id="lbw_footTotal">—</td>
+                            <td class="lbw_num" id="lbw_footAverage">—</td>
+                            <td>—</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <section class="lbw_section">
+            <div class="lbw_section-head">
+                <span class="lbw_section-no">04</span>
+                <h2>图表分析</h2>
+            </div>
+            <div class="lbw_chart-grid">
+                <div class="lbw_chart-card">
+                    <h3 id="lbw_barTitle">各生总分对比</h3>
+                    <p>Canvas 手绘柱状图，随排序依据与筛选结果同步更新。</p>
+                    <div class="lbw_chart-box">
+                        <canvas id="lbw_barChart"></canvas>
+                    </div>
+                </div>
+                <div class="lbw_chart-card">
+                    <h3>等级分布</h3>
+                    <p>A ≥ 85，B ≥ 70，C ≥ 60，D ＜ 60（按平均分划分）。</p>
+                    <div class="lbw_chart-box">
+                        <canvas id="lbw_gradeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>柳博文的《高级网页设计》课堂实践 · 原生 HTML / CSS / JavaScript</footer>
+
+    <script src="js/lbw_scoreboard-lv2.js"></script>
+</body>
+
+</html>

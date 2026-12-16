@@ -1,0 +1,302 @@
+/* 接球小游戏 · 样式（作者：柳博文） */
+
+:root {
+    --lbw_paper: #f7f4ed;
+    --lbw_cream: #fffdf8;
+    --lbw_ink: #18232d;
+    --lbw_muted: #66737d;
+    --lbw_line: #d9ddd8;
+    --lbw_teal: #126e6e;
+    --lbw_teal-dark: #0b4d51;
+    --lbw_coral: #ef765f;
+    --lbw_yellow: #f4c95d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--lbw_ink);
+    background:
+        radial-gradient(circle at 88% 4%, rgba(244, 201, 93, .3), transparent 20rem),
+        var(--lbw_paper);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lbw_topbar {
+    width: min(1080px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 14px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.lbw_back {
+    color: var(--lbw_teal-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lbw_back:hover {
+    text-decoration: underline;
+}
+
+.lbw_topbar-note {
+    color: var(--lbw_muted);
+    font-size: 12px;
+}
+
+.lbw_game-shell {
+    flex: 1 1 auto;
+    width: min(1080px, calc(100% - 32px));
+    margin: 0 auto 20px;
+    min-height: 480px;
+    display: flex;
+}
+
+.lbw_game {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--lbw_cream);
+    border: 1px solid var(--lbw_line);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(24, 35, 45, .12);
+}
+
+.lbw_hud {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 10px;
+    padding: 12px clamp(14px, 3vw, 26px);
+    border-bottom: 1px solid var(--lbw_line);
+}
+
+.lbw_hud-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.lbw_hud-right {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.lbw_hud-label {
+    color: var(--lbw_muted);
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+.lbw_hud-value {
+    font-size: clamp(20px, 3.2vw, 28px);
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.lbw_hud-small {
+    font-size: clamp(15px, 2.4vw, 21px);
+}
+
+.lbw_hud-value.lbw_negative {
+    color: var(--lbw_coral);
+}
+
+.lbw_clock-danger {
+    color: var(--lbw_coral);
+}
+
+.lbw_lives-empty {
+    color: var(--lbw_line);
+}
+
+/* 画布舞台 */
+.lbw_stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 300px;
+    overflow: hidden;
+    touch-action: none;
+    cursor: crosshair;
+    background: linear-gradient(180deg, #0c2429 0%, #12363c 55%, #16454c 100%);
+}
+
+.lbw_canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.lbw_layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(12, 36, 41, .78);
+    cursor: default;
+}
+
+.lbw_layer[hidden] {
+    display: none;
+}
+
+.lbw_layer-card {
+    width: min(460px, 100%);
+    padding: 28px clamp(20px, 4vw, 34px);
+    text-align: center;
+    color: var(--lbw_ink);
+    background: var(--lbw_cream);
+    border: 1px solid var(--lbw_line);
+    border-radius: 12px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+
+.lbw_layer-eyebrow {
+    margin: 0 0 8px;
+    color: var(--lbw_teal);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.lbw_layer-title {
+    margin: 0 0 12px;
+    font-family: Georgia, "Microsoft YaHei", serif;
+    font-size: clamp(26px, 5vw, 36px);
+    line-height: 1.2;
+}
+
+.lbw_layer-copy {
+    margin: 0 0 14px;
+    color: var(--lbw_muted);
+    font-size: 14px;
+}
+
+.lbw_rules {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    color: #4c5960;
+    font-size: 13px;
+}
+
+.lbw_rules li {
+    padding: 4px 0;
+    border-top: 1px dashed var(--lbw_line);
+}
+
+.lbw_rules li:first-child {
+    border-top: 0;
+}
+
+.lbw_btn {
+    padding: 11px 30px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--lbw_teal);
+    color: var(--lbw_cream);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+}
+
+.lbw_btn:hover,
+.lbw_btn:focus-visible {
+    background: var(--lbw_teal-dark);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.lbw_btn:active {
+    transform: translateY(0);
+}
+
+.lbw_end-score {
+    margin-bottom: 4px;
+    color: var(--lbw_teal);
+    font-size: clamp(38px, 8vw, 54px);
+    font-variant-numeric: tabular-nums;
+}
+
+.lbw_end-score.lbw_negative {
+    color: var(--lbw_coral);
+}
+
+.lbw_new-record {
+    margin: 0 0 14px;
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: #fdf0c4;
+    color: #a06a00;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.lbw_end-stats {
+    margin: 0 0 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    text-align: left;
+}
+
+.lbw_end-stats>div {
+    padding: 10px 12px;
+    background: var(--lbw_paper);
+    border-radius: 8px;
+}
+
+.lbw_end-stats dt {
+    color: var(--lbw_muted);
+    font-size: 11px;
+    letter-spacing: .06em;
+}
+
+.lbw_end-stats dd {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 620px) {
+    .lbw_hud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 6px;
+    }
+
+    .lbw_hud-right {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .lbw_end-stats {
+        grid-template-columns: 1fr;
+    }
+}

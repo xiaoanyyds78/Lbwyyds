@@ -1,0 +1,443 @@
+/* 成绩分析面板 · 共用样式（作者：柳博文） */
+
+:root {
+    --lbw_ink: #18232d;
+    --lbw_muted: #66737d;
+    --lbw_paper: #f7f4ed;
+    --lbw_cream: #fffdf8;
+    --lbw_line: #d9ddd8;
+    --lbw_teal: #126e6e;
+    --lbw_teal-dark: #0b4d51;
+    --lbw_coral: #ef765f;
+    --lbw_yellow: #f4c95d;
+    --lbw_sky: #5b8fa8;
+    --lbw_shadow: 0 18px 45px rgba(24, 35, 45, .11);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--lbw_ink);
+    background:
+        radial-gradient(circle at 90% 4%, rgba(244, 201, 93, .3), transparent 20rem),
+        linear-gradient(135deg, rgba(18, 110, 110, .06), transparent 45%),
+        var(--lbw_paper);
+    font-family: Georgia, "Microsoft YaHei", serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+}
+
+.lbw_topbar {
+    width: min(1100px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 26px 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.lbw_back {
+    color: var(--lbw_teal-dark);
+    font: 700 13px "Microsoft YaHei", sans-serif;
+    text-decoration: none;
+}
+
+.lbw_back:hover {
+    text-decoration: underline;
+}
+
+.lbw_topbar-note {
+    color: var(--lbw_muted);
+    font: 12px "Microsoft YaHei", sans-serif;
+}
+
+.lbw_hero {
+    width: min(1100px, calc(100% - 36px));
+    margin: 12px auto 0;
+    padding: 54px clamp(22px, 5vw, 64px) 58px;
+    position: relative;
+    overflow: hidden;
+    background: var(--lbw_teal);
+    color: var(--lbw_cream);
+    border-radius: 3px;
+    box-shadow: var(--lbw_shadow);
+}
+
+.lbw_hero::after {
+    content: "%";
+    position: absolute;
+    right: 30px;
+    bottom: -52px;
+    font: 700 190px/1 Georgia, serif;
+    color: rgba(255, 253, 248, .1);
+}
+
+.lbw_eyebrow {
+    margin: 0 0 14px;
+    color: var(--lbw_yellow);
+    font: 700 12px "Microsoft YaHei", sans-serif;
+    letter-spacing: .16em;
+}
+
+.lbw_hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.15;
+}
+
+.lbw_hero p {
+    max-width: 640px;
+    margin: 0;
+    color: rgba(255, 253, 248, .82);
+    font: 15px/1.9 "Microsoft YaHei", sans-serif;
+}
+
+.lbw_wrap {
+    width: min(1100px, calc(100% - 36px));
+    margin: 40px auto 80px;
+}
+
+.lbw_section {
+    margin-bottom: 30px;
+    padding: 26px clamp(18px, 3vw, 32px);
+    background: var(--lbw_cream);
+    border: 1px solid var(--lbw_line);
+    border-radius: 3px;
+    box-shadow: 0 8px 22px rgba(24, 35, 45, .05);
+}
+
+.lbw_section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--lbw_line);
+}
+
+.lbw_section-no {
+    color: var(--lbw_coral);
+    font: 700 12px "Microsoft YaHei", sans-serif;
+    letter-spacing: .1em;
+}
+
+.lbw_section-head h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.lbw_section-note {
+    margin: 0 0 16px;
+    color: #4c5960;
+    font: 14px/1.9 "Microsoft YaHei", sans-serif;
+}
+
+/* 概览数字 */
+.lbw_stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.lbw_stat {
+    padding: 16px 18px;
+    background: #f2f6f2;
+    border: 1px solid var(--lbw_line);
+    border-left: 3px solid var(--lbw_teal);
+    border-radius: 3px;
+}
+
+.lbw_stat-label {
+    margin: 0 0 6px;
+    color: var(--lbw_muted);
+    font: 12px "Microsoft YaHei", sans-serif;
+    letter-spacing: .06em;
+}
+
+.lbw_stat-value {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.lbw_stat-value small {
+    margin-left: 4px;
+    color: var(--lbw_muted);
+    font: 12px "Microsoft YaHei", sans-serif;
+}
+
+.lbw_stat-note {
+    margin: 6px 0 0;
+    color: var(--lbw_muted);
+    font: 12px "Microsoft YaHei", sans-serif;
+}
+
+/* 表格 */
+.lbw_table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--lbw_line);
+    border-radius: 3px;
+}
+
+.lbw_table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 13px "Microsoft YaHei", sans-serif;
+    background: var(--lbw_cream);
+}
+
+.lbw_table th,
+.lbw_table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--lbw_line);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.lbw_table thead th {
+    background: #eef2ef;
+    color: var(--lbw_teal-dark);
+    font-weight: 700;
+}
+
+.lbw_table tbody tr:hover {
+    background: #f7faf7;
+}
+
+.lbw_table tfoot td {
+    background: #f5f1e6;
+    color: #4c5960;
+    font-weight: 700;
+}
+
+.lbw_table .lbw_num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.lbw_table .lbw_name {
+    font-weight: 700;
+}
+
+.lbw_badge {
+    display: inline-block;
+    min-width: 30px;
+    padding: 1px 9px;
+    border-radius: 999px;
+    font: 700 12px "Microsoft YaHei", sans-serif;
+    text-align: center;
+}
+
+.lbw_badge-a {
+    background: rgba(18, 110, 110, .14);
+    color: var(--lbw_teal-dark);
+}
+
+.lbw_badge-b {
+    background: rgba(91, 143, 168, .18);
+    color: #2f5f75;
+}
+
+.lbw_badge-c {
+    background: rgba(244, 201, 93, .3);
+    color: #8a6100;
+}
+
+.lbw_badge-d {
+    background: rgba(239, 118, 95, .2);
+    color: #a63a25;
+}
+
+.lbw_fail {
+    color: var(--lbw_coral);
+    font-weight: 700;
+}
+
+.lbw_empty-row td {
+    color: var(--lbw_muted);
+    text-align: center;
+    padding: 22px 12px;
+}
+
+/* 可排序表头 */
+.lbw_sort-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lbw_sort-btn:hover {
+    color: var(--lbw_coral);
+}
+
+.lbw_sort-btn::after {
+    content: "";
+}
+
+.lbw_sort-btn[data-lbw-dir="asc"]::after {
+    content: " ↑";
+}
+
+.lbw_sort-btn[data-lbw-dir="desc"]::after {
+    content: " ↓";
+}
+
+/* 控件 */
+.lbw_controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    align-items: flex-end;
+    margin-bottom: 18px;
+}
+
+.lbw_field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font: 12px "Microsoft YaHei", sans-serif;
+    color: var(--lbw_muted);
+}
+
+.lbw_field input,
+.lbw_field select {
+    padding: 7px 10px;
+    min-width: 150px;
+    color: var(--lbw_ink);
+    background: var(--lbw_cream);
+    border: 1px solid var(--lbw_line);
+    border-radius: 3px;
+    font: 13px "Microsoft YaHei", sans-serif;
+}
+
+.lbw_field input:focus,
+.lbw_field select:focus {
+    border-color: var(--lbw_teal);
+    outline: none;
+}
+
+.lbw_chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.lbw_chip {
+    padding: 6px 14px;
+    border: 1px solid var(--lbw_teal);
+    border-radius: 999px;
+    background: var(--lbw_cream);
+    color: var(--lbw_teal-dark);
+    font: 700 12px "Microsoft YaHei", sans-serif;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+}
+
+.lbw_chip:hover {
+    background: rgba(18, 110, 110, .1);
+}
+
+.lbw_chip.lbw_chip-active {
+    background: var(--lbw_teal);
+    color: var(--lbw_cream);
+}
+
+/* 图表 */
+.lbw_chart-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.lbw_chart-card {
+    padding: 16px 18px 12px;
+    background: #f2f6f2;
+    border: 1px solid var(--lbw_line);
+    border-radius: 3px;
+}
+
+.lbw_chart-card h3 {
+    margin: 0 0 4px;
+    font: 700 14px "Microsoft YaHei", sans-serif;
+}
+
+.lbw_chart-card p {
+    margin: 0 0 10px;
+    color: var(--lbw_muted);
+    font: 12px "Microsoft YaHei", sans-serif;
+}
+
+.lbw_chart-box {
+    position: relative;
+    width: 100%;
+    height: 260px;
+}
+
+.lbw_chart-box canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 代码说明 */
+code {
+    padding: 1px 6px;
+    background: #eef2ef;
+    border-radius: 3px;
+    color: var(--lbw_teal-dark);
+    font: 13px Consolas, "Courier New", monospace;
+}
+
+pre {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    background: #18232d;
+    color: #e8f0ec;
+    border-radius: 3px;
+    font: 13px/1.75 Consolas, "Courier New", monospace;
+}
+
+pre .lbw_k {
+    color: #8fd3c7;
+}
+
+pre .lbw_s {
+    color: #f2c26b;
+}
+
+pre .lbw_c {
+    color: #8b9aa3;
+}
+
+footer {
+    width: min(1100px, calc(100% - 36px));
+    margin: 0 auto;
+    padding: 20px 0 32px;
+    color: var(--lbw_muted);
+    border-top: 1px solid var(--lbw_line);
+    font: 12px "Microsoft YaHei", sans-serif;
+}
+
+@media (max-width: 820px) {
+    .lbw_chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lbw_hero::after {
+        display: none;
+    }
+}

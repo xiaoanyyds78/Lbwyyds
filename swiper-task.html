@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<!--
+  作者：柳博文
+  建立时间：2026-12-16
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：Swiper 轮播四个课堂任务合集
+-->
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Swiper 四个课堂任务：基础拖动、圆点箭头、自动播放、七种切换效果">
+    <title>Swiper 轮播任务合集 · 柳博文</title>
+    <link rel="stylesheet" href="cdn/swiper/swiper-bundle.min.css">
+    <style>
+        :root {
+            --lbw_ink: #18232d;
+            --lbw_muted: #66737d;
+            --lbw_paper: #f7f4ed;
+            --lbw_cream: #fffdf8;
+            --lbw_line: #d9ddd8;
+            --lbw_teal: #126e6e;
+            --lbw_teal-dark: #0b4d51;
+            --lbw_coral: #ef765f;
+            --lbw_yellow: #f4c95d;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            color: var(--lbw_ink);
+            background:
+                radial-gradient(circle at 92% 3%, rgba(244, 201, 93, .28), transparent 20rem),
+                var(--lbw_paper);
+            font-family: Georgia, "Microsoft YaHei", serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .lbw_topbar {
+            width: min(1080px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 24px 0 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .lbw_back {
+            color: var(--lbw_teal-dark);
+            font: 700 13px "Microsoft YaHei", sans-serif;
+            text-decoration: none;
+        }
+
+        .lbw_back:hover {
+            text-decoration: underline;
+        }
+
+        .lbw_topbar span {
+            color: var(--lbw_muted);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_hero {
+            width: min(1080px, calc(100% - 36px));
+            margin: 10px auto 0;
+            padding: 46px clamp(22px, 5vw, 60px) 50px;
+            background: var(--lbw_teal);
+            color: var(--lbw_cream);
+            border-radius: 3px;
+            box-shadow: 0 18px 45px rgba(24, 35, 45, .12);
+        }
+
+        .lbw_eyebrow {
+            margin: 0 0 12px;
+            color: var(--lbw_yellow);
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: .16em;
+        }
+
+        .lbw_hero h1 {
+            margin: 0 0 12px;
+            font-size: clamp(28px, 5vw, 46px);
+        }
+
+        .lbw_hero p {
+            max-width: 640px;
+            margin: 0;
+            color: rgba(255, 253, 248, .82);
+            font: 15px/1.9 "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_wrap {
+            width: min(1080px, calc(100% - 36px));
+            margin: 40px auto 70px;
+        }
+
+        .lbw_task {
+            margin-bottom: 30px;
+            padding: 24px clamp(18px, 3vw, 30px) 28px;
+            background: var(--lbw_cream);
+            border: 1px solid var(--lbw_line);
+            border-radius: 3px;
+            box-shadow: 0 8px 22px rgba(24, 35, 45, .05);
+        }
+
+        .lbw_task-head {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .lbw_task-no {
+            color: var(--lbw_coral);
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: .1em;
+        }
+
+        .lbw_task-head h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .lbw_task-note {
+            margin: 0 0 16px;
+            color: var(--lbw_muted);
+            font: 13px/1.8 "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_swiper {
+            width: 100%;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .lbw_slide {
+            height: 260px;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .lbw_slide strong {
+            display: block;
+            font-size: 26px;
+            letter-spacing: .06em;
+        }
+
+        .lbw_slide span {
+            display: block;
+            margin-top: 6px;
+            font: 12px "Microsoft YaHei", sans-serif;
+            letter-spacing: .18em;
+            opacity: .82;
+        }
+
+        .lbw_s1 { background: linear-gradient(135deg, #0b4d51, #126e6e 60%, #2f9c8f); }
+        .lbw_s2 { background: linear-gradient(135deg, #8c3b2a, #ef765f 60%, #f4a261); }
+        .lbw_s3 { background: linear-gradient(135deg, #3c3f7a, #6a6fc0 60%, #9aa1e0); }
+        .lbw_s4 { background: linear-gradient(135deg, #6d5416, #c9a227 60%, #f4c95d); }
+        .lbw_s5 { background: linear-gradient(135deg, #26413a, #4f7c68 60%, #94b8a4); }
+
+        .lbw_effect-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .lbw_effect-btn {
+            padding: 7px 14px;
+            border: 1px solid var(--lbw_teal);
+            background: transparent;
+            color: var(--lbw_teal-dark);
+            border-radius: 999px;
+            cursor: pointer;
+            font: 700 12px "Microsoft YaHei", sans-serif;
+            transition: background .18s ease, color .18s ease;
+        }
+
+        .lbw_effect-btn:hover,
+        .lbw_effect-btn:focus-visible {
+            background: rgba(18, 110, 110, .1);
+            outline: none;
+        }
+
+        .lbw_effect-btn[aria-pressed="true"] {
+            background: var(--lbw_teal);
+            color: var(--lbw_cream);
+        }
+
+        .lbw_status {
+            margin: 12px 0 0;
+            color: var(--lbw_muted);
+            font: 13px "Microsoft YaHei", sans-serif;
+        }
+
+        .lbw_status b {
+            color: var(--lbw_teal-dark);
+        }
+
+        /* 轮播内控件统一成课堂色调 */
+        .lbw_swiper .swiper-pagination-bullet {
+            background: #fff;
+            opacity: .45;
+        }
+
+        .lbw_swiper .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: var(--lbw_yellow);
+        }
+
+        .lbw_swiper .swiper-button-prev,
+        .lbw_swiper .swiper-button-next {
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(24, 35, 45, .32);
+        }
+
+        .lbw_swiper .swiper-button-prev::after,
+        .lbw_swiper .swiper-button-next::after {
+            font-size: 14px;
+        }
+
+        .lbw_swiper .swiper-pagination {
+            bottom: 10px;
+        }
+
+        footer {
+            width: min(1080px, calc(100% - 36px));
+            margin: 0 auto;
+            padding: 18px 0 30px;
+            color: var(--lbw_muted);
+            border-top: 1px solid var(--lbw_line);
+            font: 12px "Microsoft YaHei", sans-serif;
+        }
+
+        @media (max-width: 620px) {
+            .lbw_slide {
+                height: 200px;
+            }
+
+            .lbw_slide strong {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="lbw_topbar">
+        <a class="lbw_back" href="index.html">← 返回课堂目录</a>
+        <span>柳博文 · 高级网页设计</span>
+    </header>
+
+    <section class="lbw_hero">
+        <p class="lbw_eyebrow">PRACTICE · SWIPER TASKS</p>
+        <h1>Swiper 轮播四个任务</h1>
+        <p>同一套本地 Swiper 资源（cdn/swiper）完成四组课堂练习：先会拖动，再加圆点箭头，然后交给自动播放，最后用七种切换效果把过渡玩一遍。</p>
+    </section>
+
+    <main class="lbw_wrap">
+        <!-- 任务一：基础拖动 -->
+        <section class="lbw_task">
+            <div class="lbw_task-head">
+                <span class="lbw_task-no">TASK 01</span>
+                <h2>基础拖动</h2>
+            </div>
+            <p class="lbw_task-note">只创建实例并开启 <code>grabCursor</code>，鼠标按住左右拖动即可切换，是最小可运行的 Swiper 结构。</p>
+            <div class="swiper lbw_swiper" id="lbw_sw1">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide lbw_slide lbw_s1"><div><strong>拖动我</strong><span>DRAG TO SLIDE</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s2"><div><strong>第二张</strong><span>SLIDE 02</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s3"><div><strong>第三张</strong><span>SLIDE 03</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 任务二：圆点 + 箭头 -->
+        <section class="lbw_task">
+            <div class="lbw_task-head">
+                <span class="lbw_task-no">TASK 02</span>
+                <h2>圆点分页器 + 左右箭头</h2>
+            </div>
+            <p class="lbw_task-note">开启 <code>loop</code> 无缝循环，分页器 <code>clickable: true</code>，箭头通过 <code>navigation</code> 指定选择器。</p>
+            <div class="swiper lbw_swiper" id="lbw_sw2">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide lbw_slide lbw_s1"><div><strong>循环 1</strong><span>DOT &amp; ARROW</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s2"><div><strong>循环 2</strong><span>DOT &amp; ARROW</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s3"><div><strong>循环 3</strong><span>DOT &amp; ARROW</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s4"><div><strong>循环 4</strong><span>DOT &amp; ARROW</span></div></div>
+                </div>
+                <div class="swiper-pagination" id="lbw_pager2"></div>
+                <div class="swiper-button-prev" id="lbw_prev2"></div>
+                <div class="swiper-button-next" id="lbw_next2"></div>
+            </div>
+        </section>
+
+        <!-- 任务三：自动播放 -->
+        <section class="lbw_task">
+            <div class="lbw_task-head">
+                <span class="lbw_task-no">TASK 03</span>
+                <h2>自动播放</h2>
+            </div>
+            <p class="lbw_task-note">2 秒自动切换，<code>disableOnInteraction: false</code> 表示手动拖动后继续自动播放；鼠标悬停暂停，移开恢复。</p>
+            <div class="swiper lbw_swiper" id="lbw_sw3">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide lbw_slide lbw_s1"><div><strong>自动 1</strong><span>AUTOPLAY 2S</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s3"><div><strong>自动 2</strong><span>AUTOPLAY 2S</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s5"><div><strong>自动 3</strong><span>AUTOPLAY 2S</span></div></div>
+                </div>
+                <div class="swiper-pagination" id="lbw_pager3"></div>
+            </div>
+            <p class="lbw_status">当前状态：<b id="lbw_auto-state">自动播放中</b></p>
+        </section>
+
+        <!-- 任务四：七种效果 -->
+        <section class="lbw_task">
+            <div class="lbw_task-head">
+                <span class="lbw_task-no">TASK 04</span>
+                <h2>七种切换效果</h2>
+            </div>
+            <p class="lbw_task-note">点击按钮重建实例并切换 <code>effect</code>：slide / fade / cube / coverflow / flip / cards / creative，其中 creative 的位移与旋转写在 <code>creativeEffect</code> 里。</p>
+            <div class="lbw_effect-btns" id="lbw_effect-btns">
+                <button class="lbw_effect-btn" type="button" data-lbw-effect="slide" aria-pressed="true">slide</button>
+                <button class="lbw_effect-btn" type="button" data-lbw-effect="fade" aria-pressed="false">fade</button>
+                <button class="lbw_effect-btn" type="button" data-lbw-effect="cube" aria-pressed="false">cube</button>
+                <button class="lbw_effect-btn" type="button" data-lbw-effect="coverflow" aria-pressed="false">coverflow</button>
+                <button class="lbw_effect-btn" type="button" data-lbw-effect="flip" aria-pressed="false">flip</button>
+                <button class="lbw_effect-btn" type="button" data-lbw-effect="cards" aria-pressed="false">cards</button>
+                <button class="lbw_effect-btn" type="button" data-lbw-effect="creative" aria-pressed="false">creative</button>
+            </div>
+            <div class="swiper lbw_swiper" id="lbw_sw4">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide lbw_slide lbw_s1"><div><strong>效果 1</strong><span>EFFECT</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s2"><div><strong>效果 2</strong><span>EFFECT</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s3"><div><strong>效果 3</strong><span>EFFECT</span></div></div>
+                    <div class="swiper-slide lbw_slide lbw_s4"><div><strong>效果 4</strong><span>EFFECT</span></div></div>
+                </div>
+                <div class="swiper-pagination" id="lbw_pager4"></div>
+                <div class="swiper-button-prev" id="lbw_prev4"></div>
+                <div class="swiper-button-next" id="lbw_next4"></div>
+            </div>
+            <p class="lbw_status">当前效果：<b id="lbw_effect-state">slide</b>，点击箭头或拖动查看过渡差异。</p>
+        </section>
+    </main>
+
+    <footer>柳博文 · 24002120602 · 高级网页设计课堂实践 · Swiper 11.1.14（本地 cdn）</footer>
+
+    <script src="cdn/swiper/swiper-bundle.min.js"></script>
+    <script src="js/lbw-swiper-task.js"></script>
+</body>
+
+</html>
